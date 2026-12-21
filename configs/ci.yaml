@@ -1,0 +1,17 @@
+profile: cpu
+seeds: [42]
+warm_per_group: 4
+validation_per_group: 2
+test_per_group: 3
+new_per_round: 36
+warm_tokens: 384
+round_tokens: 384
+rounds: 1
+max_seconds: 120
+model:
+  width: 32
+  heads: 4
+  layers: 1
+  batch_size: 8
+  context: 80
+  max_new_tokens: 10

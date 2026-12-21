@@ -1,0 +1,17 @@
+profile: cluster
+seeds: [42, 43, 44]
+warm_per_group: 128
+validation_per_group: 64
+test_per_group: 96
+new_per_round: 720
+warm_tokens: 16384
+round_tokens: 16384
+rounds: 3
+max_seconds: 7200
+model:
+  width: 128
+  heads: 4
+  layers: 4
+  batch_size: 16
+  accumulation: 2
+  precision: auto

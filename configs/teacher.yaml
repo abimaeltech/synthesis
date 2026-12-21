@@ -1,0 +1,14 @@
+# vLLM com --served-model-name professor-local e template de chat compatível.
+endpoint: http://127.0.0.1:8000/v1/chat/completions
+model: professor-local
+revision: local-v1
+license: "Uso local, redistribuição não confirmada"
+temperature: 0.2
+max_tokens: 96
+seed: 42
+concurrency: 2
+attempts: 3
+timeout_seconds: 15
+max_seconds: 300
+max_examples: 256
+threshold: 0.95

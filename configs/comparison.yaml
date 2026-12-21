@@ -1,0 +1,23 @@
+# Paired, bounded CPU experiment. Each arm receives 32,768 supervised tokens.
+profile: cpu
+seeds: [42, 43, 44]
+warm_per_group: 96
+validation_per_group: 48
+test_per_group: 72
+new_per_round: 576
+warm_tokens: 8192
+round_tokens: 8192
+rounds: 3
+uniform_mix: 0.2
+replay: 0.25
+patience: 0
+max_seconds: 3600
+save_every: 100
+model:
+  width: 64
+  layers: 2
+  heads: 4
+  batch_size: 32
+  threads: 2
+  context: 96
+  max_new_tokens: 12

@@ -1,0 +1,18 @@
+# Ajuste conservador para uma GPU de 24 GB e um modelo local de até ~1B.
+model_dir: models/base
+device: cuda
+precision: auto
+max_length: 256
+target_modules: [q_proj, v_proj]
+rank: 8
+alpha: 16
+batch_size: 1
+gradient_accumulation: 8
+gradient_checkpointing: true
+learning_rate: 0.0002
+epochs: 1
+max_steps: 100
+max_examples: 2048
+max_seconds: 1800
+checkpoint_every: 10
+seed: 42

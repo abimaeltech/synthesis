@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Synthesis Record 1.0",
+  "description": "Formato estrutural. A validação semântica por tarefa e o isolamento de grupos também são obrigatórios.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "id", "group_id", "task", "difficulty", "operands",
+    "prompt", "answer", "split", "seed", "sampling", "language", "origin",
+    "generator_version", "lineage", "model", "revision", "license", "status", "reasons"
+  ],
+  "$defs": {
+    "text": { "type": "string", "pattern": "\\S", "maxLength": 256 },
+    "id": { "type": "string", "pattern": "^[0-9a-f]{64}\\.[0-9a-f]{64}$" },
+    "nullable": { "anyOf": [{ "$ref": "#/$defs/text" }, { "type": "null" }] }
+  },
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "id": { "$ref": "#/$defs/id" },
+    "group_id": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "task": { "$ref": "#/$defs/text" },
+    "difficulty": { "enum": ["easy", "medium", "hard"] },
+    "operands": { "type": "array", "minItems": 1, "maxItems": 32, "items": { "$ref": "#/$defs/text" } },
+    "prompt": { "$ref": "#/$defs/text" },
+    "answer": { "$ref": "#/$defs/text" },
+    "split": { "enum": ["train", "validation", "test"] },
+    "seed": { "type": "integer" },
+    "sampling": { "type": "object" },
+    "language": { "const": "pt-BR" },
+    "origin": { "$ref": "#/$defs/text" },
+    "generator_version": { "$ref": "#/$defs/text" },
+    "lineage": { "type": "array", "maxItems": 32, "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
+    "model": { "$ref": "#/$defs/nullable" },
+    "revision": { "$ref": "#/$defs/nullable" },
+    "license": { "$ref": "#/$defs/text" },
+    "status": { "enum": ["pending", "approved", "rejected", "review"] },
+    "reasons": { "type": "array", "maxItems": 32, "items": { "$ref": "#/$defs/text" } }
+  }
+}
