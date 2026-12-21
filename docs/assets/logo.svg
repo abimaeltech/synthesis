@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-labelledby="title">
+  <title id="title">Synthesis</title>
+  <defs>
+    <linearGradient id="top" x1="0" y1="0.65" x2="1" y2="0.35">
+      <stop stop-color="#55F2C9"/>
+      <stop offset="0.37" stop-color="#48F1D5"/>
+      <stop offset="1" stop-color="#00DAF8"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="0.4" x2="1" y2="0.6">
+      <stop stop-color="#38E3D8"/>
+      <stop offset="0.4" stop-color="#44CFF5"/>
+      <stop offset="1" stop-color="#9894FF"/>
+    </linearGradient>
+    <linearGradient id="bottom" x1="0" y1="0.65" x2="1" y2="0.35">
+      <stop stop-color="#54AFFB"/>
+      <stop offset="0.55" stop-color="#9998FF"/>
+      <stop offset="1" stop-color="#C493FC"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#fold)" d="M57 162 119 101 263 157 201 220Z"/>
+  <path fill="url(#top)" d="M57 162C19 139 13 88 46 54 67 32 94 18 123 18H302L233 102H119Z"/>
+  <path fill="url(#bottom)" d="M263 157C301 179 307 231 274 265 253 287 226 302 197 302H18L86 219H201Z"/>
+</svg>

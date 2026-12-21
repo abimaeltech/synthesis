@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="436" height="32" viewBox="0 0 436 32" role="img" aria-labelledby="title">
+  <title id="title">Python 3.11–3.13 · PyTorch 2.8.0 · Apache 2.0</title>
+  <g fill="#0A1426" stroke="#33465F">
+    <rect x=".5" y=".5" width="159" height="31" rx="8"/>
+    <rect x="168.5" y=".5" width="133" height="31" rx="8"/>
+    <rect x="310.5" y=".5" width="125" height="31" rx="8"/>
+  </g>
+  <g fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#56E5CB" d="M16 12l-4 4 4 4m8-8 4 4-4 4m-2-11-4 14"/>
+    <path stroke="#7ABFFF" d="M180 13l8-4 8 4-8 4zM180 16.5l8 4 8-4m-16 3.5 8 4 8-4"/>
+    <path stroke="#B5A4FF" d="M330 8v15m-4 0h8m-11-12h14m-12 0-3.5 7h7zm10 0-3.5 7h7z"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#F5F9FF">
+    <text x="36" y="21">Python <tspan fill="#56E5CB">3.11–3.13</tspan></text>
+    <text x="204" y="21">PyTorch <tspan fill="#7ABFFF">2.8.0</tspan></text>
+    <text x="346" y="21">Apache <tspan fill="#B5A4FF">2.0</tspan></text>
+  </g>
+</svg>

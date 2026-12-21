@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440"
+     xml:lang="en" role="img" aria-labelledby="title description">
+  <title id="title">Macro accuracy · Adaptive − uniform, in percentage points</title>
+  <desc id="description">Standard prompts / Unseen prompts. Seed 42 +2.62 / +3.40. Seed 43 −1.23 / +0.62. Seed 44 −0.62 / −0.62. Mean +0.26 / +1.13.</desc>
+  <rect width="920" height="440" rx="20" fill="#0A1426"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#F2F7FF">
+    <text x="36" y="47" font-size="30" font-weight="700">Macro accuracy</text>
+    <text x="36" y="76" font-size="19" fill="#B7C6DC">Adaptive − uniform, in percentage points</text>
+    <circle cx="662" cy="37" r="7" fill="#56E5CB"/>
+    <path d="M662 59l8 8-8 8-8-8Z" fill="#AC9BFF"/>
+    <text x="684" y="44">Standard prompts</text>
+    <text x="684" y="74">Unseen prompts</text>
+    <path d="M196 96V386M308 96V386M532 96V386M644 96V386M756 96V386M868 96V386" stroke="#1E304A" stroke-width="1"/>
+    <path d="M420 96V386" stroke="#859BB4" stroke-width="2"/>
+    <path d="M36 304H884" stroke="#344762" stroke-width="1"/>
+    <g>
+      <text x="36" y="135">Seed 42</text>
+      <path d="M420 114H713.83" stroke="#56E5CB" stroke-width="5"/>
+      <circle cx="713.83" cy="114" r="7" fill="#56E5CB"/>
+      <text x="729.83" y="121" fill="#56E5CB" font-weight="700">+2.62</text>
+      <path d="M420 142H800.25" stroke="#AC9BFF" stroke-width="5"/>
+      <path d="M800.25 134l8 8-8 8-8-8Z" fill="#AC9BFF"/>
+      <text x="816.25" y="149" fill="#AC9BFF" font-weight="700">+3.40</text>
+    </g>
+    <g>
+      <text x="36" y="203">Seed 43</text>
+      <path d="M420 182H281.73" stroke="#56E5CB" stroke-width="5"/>
+      <circle cx="281.73" cy="182" r="7" fill="#56E5CB"/>
+      <text x="265.73" y="189" fill="#56E5CB" font-weight="700" text-anchor="end">−1.23</text>
+      <path d="M420 210H489.14" stroke="#AC9BFF" stroke-width="5"/>
+      <path d="M489.14 202l8 8-8 8-8-8Z" fill="#AC9BFF"/>
+      <text x="505.14" y="217" fill="#AC9BFF" font-weight="700">+0.62</text>
+    </g>
+    <g>
+      <text x="36" y="271">Seed 44</text>
+      <path d="M420 250H350.86" stroke="#56E5CB" stroke-width="5"/>
+      <circle cx="350.86" cy="250" r="7" fill="#56E5CB"/>
+      <text x="334.86" y="257" fill="#56E5CB" font-weight="700" text-anchor="end">−0.62</text>
+      <path d="M420 278H350.86" stroke="#AC9BFF" stroke-width="5"/>
+      <path d="M350.86 270l8 8-8 8-8-8Z" fill="#AC9BFF"/>
+      <text x="334.86" y="285" fill="#AC9BFF" font-weight="700" text-anchor="end">−0.62</text>
+    </g>
+    <g font-weight="700">
+      <text x="36" y="353">Mean</text>
+      <path d="M420 332H448.81" stroke="#56E5CB" stroke-width="5"/>
+      <circle cx="448.81" cy="332" r="7" fill="#56E5CB"/>
+      <text x="464.81" y="339" fill="#56E5CB" font-weight="700">+0.26</text>
+      <path d="M420 360H546.75" stroke="#AC9BFF" stroke-width="5"/>
+      <path d="M546.75 352l8 8-8 8-8-8Z" fill="#AC9BFF"/>
+      <text x="562.75" y="367" fill="#AC9BFF" font-weight="700">+1.13</text>
+    </g>
+    <g fill="#A9BDD6" text-anchor="middle" font-size="19">
+      <text x="196" y="413">−2</text>
+      <text x="308" y="413">−1</text>
+      <text x="420" y="413" fill="#F2F7FF" font-weight="700">0</text>
+      <text x="532" y="413">+1</text>
+      <text x="644" y="413">+2</text>
+      <text x="756" y="413">+3</text>
+      <text x="868" y="413">+4</text>
+    </g>
+  </g>
+</svg>
