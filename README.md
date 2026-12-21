@@ -1,6 +1,6 @@
 # Synthesis
 
-[English](README.en.md) · [Ficha dos dados](docs/data.md) · [Modelo e infraestrutura](docs/model.md) · [Professor](docs/teacher.md) · [LoRA](docs/lora.md)
+[English](README.en.md) · [Resultados medidos](docs/results.md) · [Ficha dos dados](docs/data.md) · [Modelo e infraestrutura](docs/model.md) · [Professor](docs/teacher.md) · [LoRA](docs/lora.md)
 
 **Com o mesmo orçamento de treino, coletar mais exemplos das categorias em que o modelo erra melhora a generalização?** Synthesis permite testar essa hipótese com um Transformer causal treinado do zero. A demonstração roda em CPU, em português, sem chaves, pesos pré-treinados ou rede após a instalação.
 
@@ -72,7 +72,7 @@ synthesis compare --config configs/comparison.yaml --output runs/comparison
 5. Vence o checkpoint com maior acurácia macro na validação, seguido da menor perda e da rodada mais antiga. A rodada zero é o aquecimento. O relatório distingue o orçamento gasto dos tokens até a seleção. Somente após congelar as escolhas são gerados e avaliados os testes, incluindo os formatos inéditos para os mesmos operandos.
 6. A acurácia usa geração autorregressiva sem gabarito e comparação exata após NFC e remoção de espaços externos. A média macro dá o mesmo peso a cada uma das nove categorias. A perda usa o prefixo correto e pondera por tokens. O relatório calcula diferenças pareadas em pontos percentuais e desvio padrão amostral entre sementes.
 
-A configuração de pesquisa usa as sementes 42, 43 e 44, com 72 grupos de teste por categoria e semente. A pequena diferença observada entre políticas é inconclusiva. As tarefas medem respostas curtas e estruturadas. Evite extrapolar para competência linguística geral.
+A configuração de pesquisa usa as sementes 42, 43 e 44, com 72 grupos de teste por categoria e semente. No [experimento em CPU](docs/results.md), a acurácia macro média foi 15,90% na adaptativa e 15,64% na uniforme. A diferença pareada de +0,26 ponto percentual teve desvio padrão de 2,07 pontos. **A evidência é insuficiente para escolher uma política.** As tarefas medem respostas curtas e estruturadas. Evite extrapolar para competência linguística geral.
 
 ## Etapas independentes
 
