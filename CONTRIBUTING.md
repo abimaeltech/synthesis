@@ -23,3 +23,4 @@ O teste opcional com PEFT usa pesos criados localmente. Para executá-lo, instal
 - Preserve o modo offline sem chaves. Para integrações, use serviços simulados locais ou modelos construídos do zero nos testes.
 - Não envie pesos, saídas de execuções, credenciais, informações pessoais nem textos sem autorização de redistribuição. Revise `git diff --cached` e inclua apenas os arquivos necessários. Contribua com código compatível com Apache-2.0.
 - Atualize as duas versões do README quando mudar comandos públicos. Reproduza qualquer número novo em ambiente limpo e documente os limites da evidência.
+- Os arquivos do pstack em `.cursor/` seguem a licença MIT do plugin. Não misture essa árvore com o código Apache-2.0 do experimento.

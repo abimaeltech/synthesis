@@ -195,6 +195,10 @@ To add a task, register its generator, canonicalization, answer function, templa
 | Pending hardware or service validation | [RTX 3090](configs/rtx3090.yaml), mixed precision, GPU LoRA, [multi-node NCCL](configs/cluster.yaml) and live vLLM |
 | Planned | QLoRA, FSDP, Slurm and a web dashboard |
 
+## pstack
+
+The [pstack](https://github.com/cursor/plugins/tree/main/pstack) plugin lives under [`.cursor/`](.cursor/README.md). In Cursor, run `/setup-pstack`, then `/poteto-mode` for the verified workflow.
+
 ## Contributing
 
 Read the [contribution guide](CONTRIBUTING.md) and run the local checks before sending changes.
