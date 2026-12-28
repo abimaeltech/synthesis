@@ -193,6 +193,10 @@ Acompanhe regressões por categoria, frequência dos enunciados e grupos únicos
 | Aguardam validação em infraestrutura real | [RTX 3090](configs/rtx3090.yaml), precisão mista CUDA, LoRA em GPU, [NCCL entre nós](configs/cluster.yaml) e servidor vLLM |
 | Planejados | QLoRA, FSDP, integração com Slurm e painel web |
 
+## pstack
+
+O plugin [pstack](https://github.com/cursor/plugins/tree/main/pstack) está em [`.cursor/`](.cursor/README.md). No Cursor, execute `/setup-pstack` e depois `/poteto-mode` para o fluxo de trabalho com verificação.
+
 ## Contribua
 
 Veja o [guia de contribuição](CONTRIBUTING.md) e execute as verificações locais antes de enviar mudanças.
