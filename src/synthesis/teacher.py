@@ -178,14 +178,40 @@ def _post(url: SplitResult, body: dict, timeout: float) -> dict:
     return {"content": content, "usage": usage}
 
 
+def _cached(path: Path) -> dict | None:
+    # Unreadable or off-schema files are misses so a later run can overwrite them.
+    try:
+        result = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique)
+    except (OSError, ValueError, RecursionError):
+        return None
+    if not isinstance(result, dict) or "usage" not in result:
+        return None
+    content, usage = result.get("content"), result["usage"]
+    if not isinstance(content, str):
+        return None
+    try:
+        content.encode("utf-8")
+    except UnicodeEncodeError:
+        return None
+    if usage is None:
+        return {"content": content, "usage": None}
+    keys = ("prompt_tokens", "completion_tokens")
+    if isinstance(usage, dict) and all(
+        type(usage.get(k)) is int and 0 <= usage[k] <= 2**31 for k in keys
+    ):
+        return {"content": content, "usage": {k: usage[k] for k in keys}}
+    return None
+
+
 def _query(
     seed: Record, *, cfg: TeacherConfig, mode: str, cache: Path, url: SplitResult, deadline: float
 ) -> tuple[dict, int]:
     body = _body(seed, cfg, mode)
     key = json.dumps([asdict(cfg), body], sort_keys=True).encode()
     path = cache / (hashlib.sha256(key).hexdigest() + ".json")
-    if path.exists():
-        return json.loads(path.read_text(encoding="utf-8")), 0
+    cached = _cached(path)
+    if cached is not None:
+        return cached, 0
     attempts = 0
     for _ in range(cfg.attempts):
         remaining = deadline - time.monotonic()
