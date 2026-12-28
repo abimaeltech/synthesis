@@ -92,6 +92,22 @@ def test_retry_cache_and_configuration(tmp_path, chat):
     assert len(chat.requests) == 3
 
 
+@pytest.mark.parametrize("payload", [b"{", b"[]", b"{}"])
+def test_malformed_cache_is_requeried(tmp_path, chat, payload):
+    args = setup_paths(tmp_path, chat)
+    assert run_teacher(*args)["approved"] == 1 and len(chat.requests) == 1
+    (cache_file,) = (args[2] / "cache").glob("*.json")
+    cache_file.write_bytes(payload)
+    stats = run_teacher(*args)
+    assert stats["approved"] == 1 and stats["cache_hits"] == 0 and stats["attempts"] == 1
+    assert len(chat.requests) == 2
+    cached = json.loads(cache_file.read_text(encoding="utf-8"))
+    assert isinstance(cached, dict) and isinstance(cached["content"], str) and cached["content"]
+    assert cached["usage"] == {"prompt_tokens": 37, "completion_tokens": 5}
+    resumed = run_teacher(*args)
+    assert resumed["cache_hits"] == 1 and resumed["attempts"] == 0 and len(chat.requests) == 2
+
+
 @pytest.mark.parametrize("mode", ["instruct", "distill"])
 def test_modes_and_concurrency(tmp_path, chat, mode):
     chat.delay = 0.03
